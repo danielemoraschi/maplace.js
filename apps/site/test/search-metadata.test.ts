@@ -14,14 +14,12 @@ import { HOME_ROUTE } from "../src/examples/home-page.ts";
 import { BUILDER_PAGE, BUILDER_TITLE, PRIVACY_PAGE } from "../src/site/footer-pages.ts";
 import { lastChangeOf } from "../src/site/git-dates.ts";
 import { OG_IMAGE, TITLE_LIMIT } from "../src/site/head-meta-tags.ts";
-import { MARKDOWN_ROUTES, markdownAddress } from "../src/site/markdown-routes.ts";
 import { strayRequests } from "../src/site/offsite-requests.ts";
 import { pageSources } from "../src/site/page-sources.ts";
 import { PRIVACY_CHANGED_ON } from "../src/site/privacy-changed-on.ts";
 import { REPOSITORY_URL } from "../src/site/repo-docs.ts";
 import { SITE_MAINTAINER } from "../src/site/site-owner.ts";
 import { SITE_ROUTES } from "../src/site/site-routes.ts";
-import { linkFor, linkRules } from "./header-rules.ts";
 import { mapLibreSheetCopies } from "./maplibre-stylesheet-copies.ts";
 import { PUBLIC_SITE, siteBuiltBeforeTests } from "./site-session.ts";
 
@@ -233,14 +231,6 @@ describe("the site's search metadata", () => {
   it("names the sitemap in robots.txt", () => {
     const robots = readFileSync(join(site.dir, "robots.txt"), "utf8");
     expect(robots.split("\n")).toContain(`Sitemap: ${PUBLIC_SITE}/sitemap.xml`);
-  });
-
-  it("gives each page's Markdown the page as its canonical, in a header", () => {
-    const links = linkRules(readFileSync(join(site.dir, "_headers"), "utf8"));
-    for (const route of MARKDOWN_ROUTES) {
-      const canonical = linkFor(links, markdownAddress(route), "canonical");
-      expect(canonical, route).toBe(`${PUBLIC_SITE}${route}`);
-    }
   });
 
   it("lists exactly the site's routes, each dated as its page says", async () => {

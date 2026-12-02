@@ -7,6 +7,7 @@ import { captures, section } from "../../../scripts/docs/markdown.ts";
 import { PACKAGE_NAME } from "../../../scripts/release/published-package.ts";
 import { findExamplePage } from "../src/examples/example-sections.ts";
 import { AGENT_LINKS, LLMS_TXT_ROUTE, skillInstallCommand } from "../src/site/agent-links.ts";
+import { AGENT_SKILL_PATH } from "../src/site/agent-skill-paths.ts";
 import { AGENTS_PAGE, BUILDER_PAGE, PRIVACY_PAGE } from "../src/site/footer-pages.ts";
 import {
   MARKDOWN_ROUTES,
@@ -15,7 +16,7 @@ import {
 } from "../src/site/markdown-routes.ts";
 import { REPO_DOCS } from "../src/site/repo-docs.ts";
 import { SITE_ROUTES } from "../src/site/site-routes.ts";
-import { linkFor, linkRules, MAX_HEADER_RULES, rulePatterns } from "./header-rules.ts";
+import { headersFor, linkFor, linkRules, MAX_HEADER_RULES, rulePatterns } from "./header-rules.ts";
 import {
   opened,
   PUBLIC_SITE,
@@ -129,31 +130,36 @@ describe("_headers", () => {
       expect(linkFor(links, route, "alternate"), route).toBe(markdownAddress(route));
   });
 
-  it("has no Link rule matching nothing: each page's Markdown, or each Markdown's page", () => {
-    const pathsFor: Record<string, readonly string[]> = {
-      alternate: MARKDOWN_ROUTES,
-      canonical: MARKDOWN_ROUTES.map(markdownAddress),
-    };
+  it("has only pages' Links to their Markdown, each rule matching a page with Markdown", () => {
     for (const { pattern, rel, match } of linkRules(text())) {
-      const paths = pathsFor[rel] ?? [];
+      expect(rel, pattern).toBe("alternate");
       expect(
-        paths.filter((path) => match(path)),
-        `${pattern} ${rel}`,
+        MARKDOWN_ROUTES.filter((route) => match(route)),
+        pattern,
       ).not.toEqual([]);
     }
   });
 
-  it("gives a page without Markdown, and its address plus index.md, no Link rule", () => {
+  it("gives a page without Markdown no Link rule", () => {
     const links = linkRules(text());
     const withoutMarkdown = SITE_ROUTES.filter((route) => !MARKDOWN_ROUTES.includes(route));
-    for (const route of withoutMarkdown) {
-      const matching = links.filter(
-        ({ rel, match }) =>
-          (rel === "alternate" && match(route)) ||
-          (rel === "canonical" && match(markdownAddress(route))),
-      );
-      expect(matching, route).toEqual([]);
+    for (const route of withoutMarkdown)
+      expect(
+        links.filter(({ match }) => match(route)),
+        route,
+      ).toEqual([]);
+  });
+
+  // A canonical in a header kept no twin out of DuckDuckGo (Bing reads one only in HTML's head).
+  it("keeps every Markdown file out of search, and every page in it, by header", () => {
+    const file = text();
+    for (const path of [...MARKDOWN_ROUTES.map(markdownAddress), AGENT_SKILL_PATH]) {
+      const headers = headersFor(file, path);
+      expect(headers["x-robots-tag"], path).toBe("noindex");
+      expect(headers.link ?? "", path).not.toMatch(/rel="canonical"/);
     }
+    for (const route of SITE_ROUTES)
+      expect(headersFor(file, route)["x-robots-tag"], route).toBeUndefined();
   });
 
   it("holds 99 rules or fewer, leaving CI's preview its own under Cloudflare's limit", () => {
