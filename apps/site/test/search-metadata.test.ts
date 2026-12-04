@@ -74,8 +74,11 @@ async function headsOf(routes: readonly string[]): Promise<ReadonlyMap<string, H
 
 describe("the site's search metadata", () => {
   let heads: ReadonlyMap<string, HeadFacts>;
+  // Two git commands a route: read here, under the hook's limit, not in a test's 5 s (T36).
+  let dates: ReadonlyMap<string, string>;
 
   beforeAll(async () => {
+    dates = new Map(SITE_ROUTES.map((route) => [route, lastChangeOf(pageSources(route))]));
     heads = await headsOf([...SITE_ROUTES, "/404.html"]);
   }, 120_000);
 
@@ -191,7 +194,7 @@ describe("the site's search metadata", () => {
         url: canonical,
         name: title,
         description,
-        dateModified: lastChangeOf(pageSources(route)),
+        dateModified: dates.get(route),
       });
       expect(nodeOf(route, "SoftwareSourceCode"), route).toMatchObject({
         codeRepository: REPOSITORY_URL,

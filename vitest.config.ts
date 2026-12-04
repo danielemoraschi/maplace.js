@@ -8,6 +8,17 @@ import { freshGlobs } from "./scripts/checks/fresh-globs.ts";
 // What only a real browser shows: layout, scrolling, focus, trusted input, the accessibility tree.
 const BROWSER_TESTS = "packages/maplace/src/**/*.browser.test.{ts,tsx}";
 
+/** What the projects run in node share. */
+const NODE_PROJECT_OPTIONS = {
+  // CSS read as text (`?raw`) is the file's text, as in Vite: Vitest blanks every CSS file it isn't
+  // told to process, `?raw` too.
+  css: { include: [/\.css\?raw$/] },
+  // happy-dom 21 loads no frame's page unless told to, so a blank frame has no document: the
+  // tests' frames are blank ones of their own (packages/maplace/src/testing/iframes.ts), as a page
+  // rendering into a frame makes.
+  environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
+};
+
 export default defineConfig({
   plugins: [freshGlobs()],
   test: {
@@ -46,16 +57,21 @@ export default defineConfig({
           include: [
             "scripts/**/*.test.ts",
             "packages/maplace/src/**/*.test.{ts,tsx}",
-            "apps/site/{src,test}/**/*.test.ts",
+            "apps/site/src/**/*.test.ts",
           ],
           exclude: [...configDefaults.exclude, BROWSER_TESTS],
-          // CSS read as text (`?raw`) is the file's text, as in Vite: Vitest blanks every CSS file
-          // it isn't told to process, `?raw` too.
-          css: { include: [/\.css\?raw$/] },
-          // happy-dom 21 loads no frame's page unless told to, so a blank frame has no document:
-          // the tests' frames are blank ones of their own (packages/maplace/src/testing/iframes.ts),
-          // as a page rendering into a frame makes.
-          environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
+          ...NODE_PROJECT_OPTIONS,
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "site",
+          include: ["apps/site/test/**/*.test.ts"],
+          ...NODE_PROJECT_OPTIONS,
+          // The site's tests reach a built site, Chromium and Google: on a busy runner one can time
+          // out. Once in CI, where a flake turns main's badge red; never locally, where it shows.
+          retry: process.env.CI ? 1 : 0,
         },
       },
       {
