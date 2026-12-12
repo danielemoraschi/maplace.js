@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0 # every tag, and the pages' dates from git
           persist-credentials: false # it never pushes, and npm's install scripts run here
       # Main's Node, for main's deploy-target script: Node alone, before anything is picked or installed.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # What to deploy (R9, R10, R12, scripts/deploy-target.ts): the newest stable release on main (tags aren't
@@ -62,7 +62,7 @@ jobs:
           cat "$RUNNER_TEMP/deploy-target.env" >> "$GITHUB_ENV"
       - run: git checkout --quiet "$DEPLOY_COMMIT"
       # The deployed commit's Node, for its install and build.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm

@@ -66,7 +66,7 @@ jobs:
         with:
           fetch-depth: 0 # every tag, and the history the CHANGELOG check reads
           persist-credentials: false # npm ci and the suite run code from npm: the token goes to the push alone
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # Node alone runs the release script and npm view: a refusal comes before minutes of installing.
@@ -126,7 +126,7 @@ jobs:
           ref: ${{ needs.release.outputs.tag }}
           persist-credentials: false
       # No registry-url: it writes an .npmrc with a placeholder token, which npm would send instead of OIDC.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       - name: Publish, unless a run before did
@@ -155,7 +155,7 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.tag }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # Node alone runs it, the tag's code and nothing from npm's packages.
