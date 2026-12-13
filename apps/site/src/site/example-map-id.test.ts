@@ -14,7 +14,7 @@ function resolved(source: string, importer: string): unknown {
 
 function loaded(): string {
   const { load } = exampleMapId();
-  return typeof load === "function" ? String(load.call({} as never, ON_SITE)) : "";
+  return typeof load === "function" ? String(load.call({} as never, ON_SITE, {} as never)) : "";
 }
 
 describe("exampleMapId", () => {

@@ -17,7 +17,7 @@ function resolved(source: string, importer: string): unknown {
 function loaded(id: string): string | undefined {
   const { load } = exampleFailureNotes();
   if (typeof load !== "function") return undefined;
-  const code = load.call({} as never, id);
+  const code = load.call({} as never, id, {} as never);
   return typeof code === "string" ? code : undefined;
 }
 

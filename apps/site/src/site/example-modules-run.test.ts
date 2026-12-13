@@ -6,7 +6,7 @@ const ROOT = "/repo/packages/maplace/examples";
 function transformed(id: string): unknown {
   const { transform } = exampleModulesRun();
   return typeof transform === "function"
-    ? transform.call({} as never, "run();", id)
+    ? transform.call({} as never, "run();", id, {} as never)
     : "not a function";
 }
 
