@@ -98,10 +98,13 @@ it("puts each family's group before the catch-all, and covers every member insta
   }
 });
 
-it("keeps the published package's runtime dependencies out of every npm group", () => {
+/** What a CDN script bundles beyond the runtime dependencies (`scripts/build/bundle-maplibre.ts`). */
+const BUNDLED_BY_A_CDN_SCRIPT = ["maplibre-gl"];
+
+it("keeps what the published package ships out of every npm group", () => {
   const runtime = Object.keys(JSON.parse(read("packages/maplace/package.json")).dependencies);
   expect(runtime.length).toBeGreaterThan(0);
-  for (const name of runtime) {
+  for (const name of [...runtime, ...BUNDLED_BY_A_CDN_SCRIPT]) {
     for (const [group, patterns] of Object.entries(npmGroups)) {
       expect(inGroup(name, patterns), `${name} in ${group}`).toBe(false);
     }

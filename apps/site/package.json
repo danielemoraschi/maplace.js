@@ -8,10 +8,10 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "5.3.0",
-    "@fontsource-variable/instrument-sans": "5.3.0",
-    "@fontsource-variable/jetbrains-mono": "5.3.0",
-    "@fontsource/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource/bricolage-grotesque": "5.3.1",
     "@maplacejs/maplace": "*",
     "astro": "7.4.14",
     "maplibre-gl": "^6.19.0",
