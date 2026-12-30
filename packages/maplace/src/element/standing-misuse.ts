@@ -18,15 +18,7 @@ import type { StoreProperty } from "./store-properties";
  * - `sanitize`, `markerIcon`: the properties, which the store also took when it was created.
  */
 export type MisuseCause =
-  | "setup"
-  | "data"
-  | "src"
-  | "selection"
-  | "route"
-  | "list"
-  | "hold"
-  | "store"
-  | StoreProperty;
+  "setup" | "data" | "src" | "selection" | "route" | "list" | "hold" | "store" | StoreProperty;
 
 /** The misuse standing on an element, which is in error while any does. */
 export interface StandingMisuse {

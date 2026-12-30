@@ -41,8 +41,4 @@ export interface MultiPolygonGeometry {
 
 /** Where a location is; what a drag or edit changes. */
 export type Geometry =
-  | MarkerGeometry
-  | CircleGeometry
-  | PolylineGeometry
-  | PolygonGeometry
-  | MultiPolygonGeometry;
+  MarkerGeometry | CircleGeometry | PolylineGeometry | PolygonGeometry | MultiPolygonGeometry;

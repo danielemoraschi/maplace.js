@@ -46,8 +46,7 @@ export type ResolvedView = Exclude<View, { readonly kind: "fit-all" }>;
  * `zoom` centres either at that zoom; without it, the location's own `zoom` does.
  */
 export type SelectOptions =
-  | { readonly pan?: true | undefined; readonly zoom?: number | undefined }
-  | { readonly pan: false };
+  { readonly pan?: true | undefined; readonly zoom?: number | undefined } | { readonly pan: false };
 
 export interface FitOptions {
   /** Padding in pixels. Default 40. */

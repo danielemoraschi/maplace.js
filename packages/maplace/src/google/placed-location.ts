@@ -9,8 +9,7 @@ import type { MountedMap } from "./mounted-map";
 
 /** Where a location's popup points: at a marker, which it follows, or at a point. */
 export type PopupPlace =
-  | { readonly anchor: google.maps.marker.AdvancedMarkerElement }
-  | { readonly position: LatLng };
+  { readonly anchor: google.maps.marker.AdvancedMarkerElement } | { readonly position: LatLng };
 
 interface Placed {
   /** The drawable it shows now. */

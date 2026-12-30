@@ -13,10 +13,7 @@ export type MisuseCode =
  * as the element's `maplace-error`.
  */
 export type RuntimeCode =
-  | "provider-load-failed"
-  | "provider-auth-failed"
-  | "route-failed"
-  | "locations-load-failed";
+  "provider-load-failed" | "provider-auth-failed" | "route-failed" | "locations-load-failed";
 
 export type ErrorCode = MisuseCode | RuntimeCode;
 

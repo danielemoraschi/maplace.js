@@ -52,7 +52,6 @@ describe("the home page's hero (W66)", () => {
   it("heads the page with the library on map water, run up under the header, and gets started on Getting started", async () => {
     const { page, context } = await opened(site, "/", DESKTOP);
     const heading = page.locator("h1");
-    // biome-ignore lint/performance/useDomNodeTextContent: Playwright's, and the text as rendered: the H1's <br>s are its spaces.
     expect((await heading.innerText()).replace(/\s+/g, " ")).toBe(`${HOME_HEADING}.`);
     expect(await page.locator("h1 + p").textContent()).toBe(HOME_INTRO);
     const underHeader = await page.evaluate(() => {

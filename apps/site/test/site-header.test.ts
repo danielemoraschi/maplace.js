@@ -35,7 +35,6 @@ describe("the site's header", () => {
     expect(await repository.isVisible()).toBe(false);
     expect(await siteNav(page).evaluate((nav) => nav.scrollWidth - nav.clientWidth)).toBe(0);
     await page.setViewportSize(PHONE);
-    // biome-ignore lint/performance/useDomNodeTextContent: the label as shown, the hidden one left out.
     expect(await siteNav(page).getByRole("link").first().innerText()).toBe("Docs");
     const toRepo = `a[href="${REPOSITORY_URL}"]`;
     expect(await page.getByRole("contentinfo").locator(toRepo).count()).toBe(1);

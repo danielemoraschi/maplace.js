@@ -26,9 +26,7 @@ export interface LocationState {
  * `data-hovered` while in that state, so `[data-selected]` in CSS styles them.
  */
 export type Icon<Data = unknown> =
-  | string
-  | Node
-  | Bivariant<[location: MarkerLocation<Data>, state: LocationState]>;
+  string | Node | Bivariant<[location: MarkerLocation<Data>, state: LocationState]>;
 
 /**
  * A function checked like a method, so a typed `Location<Data>` still fits where a plain
