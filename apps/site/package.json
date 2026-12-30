@@ -13,14 +13,14 @@
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource/bricolage-grotesque": "5.3.2",
     "@maplacejs/maplace": "*",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "maplibre-gl": "^6.19.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "github-buttons": "2.33.1",
+    "github-buttons": "2.33.2",
     "tailwindcss": "4.3.5"
   }
 }

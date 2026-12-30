@@ -31,7 +31,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
     "@astrojs/compiler-rs": "0.6.0",
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.12",
     "@sonar/scan": "^5.1.0",
     "@types/google.maps": "^3.67.1",
     "@types/node": "^26.6.12",
@@ -48,9 +48,9 @@
     "publint": "0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "svelte": "^5.62.0",
+    "svelte": "^5.63.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.0",
     "vue": "^3.5.48",
     "yaml": "2.9.1"
