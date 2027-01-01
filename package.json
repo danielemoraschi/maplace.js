@@ -31,7 +31,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
     "@astrojs/compiler-rs": "0.6.0",
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@sonar/scan": "^5.1.0",
     "@types/google.maps": "^3.67.1",
     "@types/node": "^26.6.12",
@@ -43,7 +43,7 @@
     "@vitest/coverage-v8": "^5.1.0",
     "esbuild": "0.28.2",
     "happy-dom": "21.0.4",
-    "maplibre-gl": "^6.23.0",
+    "maplibre-gl": "^6.23.1",
     "playwright": "1.66.1",
     "publint": "0.3.25",
     "react": "^19.3.1",

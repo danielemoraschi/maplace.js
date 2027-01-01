@@ -2,7 +2,7 @@
 
 One dated line per change a reader would notice, newest first, written in the commit that makes it (1.0.0, a rewrite, is summarised in one entry instead); an issue the change closes is named as `#N` at the line's end. Lines above the first version heading are unreleased: the next release lists them under its own heading and turns them into its release notes.
 
-- 2026-12-30 Changed the MapLibre CDN script to bundle maplibre-gl 6.23.0, and `Maplace.maplibre` with it: about 43 kB gzip smaller
+- 2027-01-01 Changed the MapLibre CDN script to bundle maplibre-gl 6.23.1, and `Maplace.maplibre` with it: about 43 kB gzip smaller
 
 ## 1.3.1 (2026-12-01)
 
