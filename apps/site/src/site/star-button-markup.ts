@@ -1,5 +1,5 @@
 /*
- * GitHub's star button as github-buttons 2.33.1 draws it, large and with the light scheme, its
+ * GitHub's star button as github-buttons 2.33.2 draws it, large and with the light scheme, its
  * styles and icon copied from it (W44): the site draws it, so no visitor's browser asks GitHub.
  *
  * github-buttons: BSD 2-Clause License. Copyright (c) 2025, なつき. All rights reserved.
@@ -20,7 +20,7 @@
  */
 
 /** The notice the served CSS carries, as github-buttons' own script does (BSD 2-Clause). */
-const LICENSE_NOTICE = "/*! github-buttons v2.33.1 | (c) 2025 なつき | @license BSD-2-Clause */";
+const LICENSE_NOTICE = "/*! github-buttons v2.33.2 | (c) 2025 なつき | @license BSD-2-Clause */";
 
 /** github-buttons' `buttonsCssText`, then its light scheme. */
 const BUTTON_CSS =
