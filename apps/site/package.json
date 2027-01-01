@@ -14,7 +14,7 @@
     "@fontsource/bricolage-grotesque": "5.3.2",
     "@maplacejs/maplace": "*",
     "astro": "7.5.3",
-    "maplibre-gl": "^6.19.0",
+    "maplibre-gl": "^6.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
